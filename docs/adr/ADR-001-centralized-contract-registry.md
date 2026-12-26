@@ -87,7 +87,7 @@ Os contratos serão distribuídos como um package npm versionado.
 
 O package será publicado no GitHub Packages:
 
-`@whoo-internet-co/finance-platform-contracts`
+`@avocado-bank/finance-platform-contracts`
 
 Os serviços deverão declarar explicitamente a versão utilizada.
 
@@ -95,7 +95,7 @@ Exemplo:
 
 ```json
 "dependencies": {
-  "@whoo-internet-co/finance-platform-contracts": "1.0.0"
+  "@avocado-bank/finance-platform-contracts": "1.0.0"
 }
 ```
 
