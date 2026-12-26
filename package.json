@@ -1,14 +1,14 @@
 {
-  "name": "@whoo-internet-co/finance-platform-contracts",
-  "version": "1.0.1",
+  "name": "@avocado-bank/finance-platform-contracts",
+  "version": "1.0.2",
   "description": "Source of truth dos contratos públicos (eventos e APIs) da plataforma financeira. Distribui apenas artefatos de contrato: JSON Schema, OpenAPI, exemplos e metadados de validação.",
   "license": "MIT",
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Whoo-Internet-co/finance-platform-contracts.git"
+    "url": "git+https://github.com/Avocado-Bank/finance-platform-contracts.git"
   },
-  "homepage": "https://github.com/Whoo-Internet-co/finance-platform-contracts",
+  "homepage": "https://github.com/Avocado-Bank/finance-platform-contracts",
   "publishConfig": {
     "registry": "https://npm.pkg.github.com",
     "access": "restricted"
@@ -53,7 +53,7 @@
     "tsx": "^4.19.2",
     "typescript": "^5.7.0",
     "typescript-eslint": "^8.20.0",
-    "vitest": "^3.0.0"
+    "vitest": "^5.1.2"
   },
   "dependencies": {
     "js-yaml": "^4.1.0"

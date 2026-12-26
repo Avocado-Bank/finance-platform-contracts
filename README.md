@@ -3,8 +3,8 @@
 **Source of truth** dos contratos públicos entre os microsserviços da
 plataforma financeira orientada a eventos.
 
-- Repositório: <https://github.com/Whoo-Internet-co/finance-platform-contracts>
-- Package npm (GitHub Packages): `@whoo-internet-co/finance-platform-contracts`
+- Repositório: <https://github.com/Avocado-Bank/finance-platform-contracts>
+- Package npm (GitHub Packages): `@avocado-bank/finance-platform-contracts`
 
 ## 1. Propósito
 
@@ -29,7 +29,7 @@ sempre em **versões explícitas** do package:
 ```json
 {
   "dependencies": {
-    "@whoo-internet-co/finance-platform-contracts": "1.0.0"
+    "@avocado-bank/finance-platform-contracts": "1.0.2"
   }
 }
 ```
@@ -125,7 +125,7 @@ O package é **privado** e hospedado no GitHub Packages. É necessário
 autenticar (ver seção 7).
 
 ```bash
-npm install @whoo-internet-co/finance-platform-contracts@1.0.0
+npm install @avocado-bank/finance-platform-contracts@1.0.2
 ```
 
 ## 7. GitHub Packages
@@ -134,7 +134,7 @@ Packages privados exigem autenticação mesmo para **instalação**. Configure u
 `.npmrc` **no projeto consumidor** (nunca commite tokens):
 
 ```
-@whoo-internet-co:registry=https://npm.pkg.github.com
+@avocado-bank:registry=https://npm.pkg.github.com
 //npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
 ```
 
@@ -153,14 +153,14 @@ import {
   loadTransacaoAutorizadaV1Schema,
   loadTransacaoAutorizadaV1Example,
   loadAuthorizationOpenApiV1,
-} from '@whoo-internet-co/finance-platform-contracts';
+} from '@avocado-bank/finance-platform-contracts';
 
 // Tipo estrutural DERIVADO do schema (gerado automaticamente)
-import type { TransacaoAutorizada } from '@whoo-internet-co/finance-platform-contracts';
+import type { TransacaoAutorizada } from '@avocado-bank/finance-platform-contracts';
 
 // Acesso direto aos artefatos (subpath exports)
-import schema from '@whoo-internet-co/finance-platform-contracts/events/transacao-autorizada/v1/schema' with { type: 'json' };
-import example from '@whoo-internet-co/finance-platform-contracts/events/transacao-autorizada/v1/example' with { type: 'json' };
+import schema from '@avocado-bank/finance-platform-contracts/events/transacao-autorizada/v1/schema' with { type: 'json' };
+import example from '@avocado-bank/finance-platform-contracts/events/transacao-autorizada/v1/example' with { type: 'json' };
 // OpenAPI (YAML): caminho via contractPaths.openapi.authorization.v1
 ```
 
@@ -250,7 +250,7 @@ PASS / FAIL
 ```ts
 import Ajv from 'ajv';
 import addFormats from 'ajv-formats';
-import { loadTransacaoAutorizadaV1Schema } from '@whoo-internet-co/finance-platform-contracts';
+import { loadTransacaoAutorizadaV1Schema } from '@avocado-bank/finance-platform-contracts';
 
 const ajv = new Ajv({ allErrors: true });
 addFormats(ajv);
@@ -310,15 +310,14 @@ compatibilidade, sem breaking change silencioso.
 - Convergência para CloudEvents **não implementada** (apenas documentada);
 - Sincronização com AWS Schema Registry **não implementada**;
 - O time `architecture-team` ainda não existe — CODEOWNERS aponta para
-  `@Whoo-Internet-co/owners` até que seja criado;
-- Branch protection/rulesets **não configurados** (plano GitHub atual não
-  permite em repo privado — ver Governança).
+  `@paulopatto` até que seja criado;
+- Branch protection/rulesets **não configurados**.
 
 ## Governança e segurança
 
 - **Nenhuma credencial** é versionada neste repositório.
-- **CODEOWNERS**: `/events/` e `/openapi/` → `@Whoo-Internet-co/owners`
-  (substituir por `@Whoo-Internet-co/architecture-team` quando o time existir).
+- **CODEOWNERS**: `/events/` e `/openapi/` → `@paulopatto`
+  (substituir por `@Avocado-Bank/architecture-team` quando o time existir).
 - **Branch protection** (recomendado na `main`):
   - PR obrigatório antes de merge;
   - check `validate` (workflow `validate.yml`) obrigatório;

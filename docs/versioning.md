@@ -1,7 +1,7 @@
 # Versionamento
 
 Este repositório segue **Semantic Versioning (SemVer) 2.0.0**, aplicado aos
-contratos públicos e ao package npm `@whoo-internet-co/finance-platform-contracts`.
+contratos públicos e ao package npm `@avocado-bank/finance-platform-contracts`.
 
 Formato: `MAJOR.MINOR.PATCH` — tags Git no formato `vX.Y.Z` (ex.: `v1.0.0`).
 A versão do `package.json` deve ser idêntica à tag (o workflow de publicação

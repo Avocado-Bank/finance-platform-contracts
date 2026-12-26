@@ -20,7 +20,7 @@ info:
     `application/problem+json`.
   contact:
     name: Plataforma Financeira — Governança de Contratos
-    url: https://github.com/Whoo-Internet-co/finance-platform-contracts
+    url: https://github.com/Avocado-Bank/finance-platform-contracts
   license:
     name: MIT
     url: https://opensource.org/licenses/MIT
