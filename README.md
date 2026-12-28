@@ -130,17 +130,17 @@ npm install @avocado-bank/finance-platform-contracts@1.0.2
 
 ## 7. GitHub Packages
 
-Packages privados exigem autenticação mesmo para **instalação**. Configure um
-`.npmrc` **no projeto consumidor** (nunca commite tokens):
+O pacote é privado. Cada consumidor precisa de permissão de leitura. No `.npmrc` do projeto, selecione apenas o registro do escopo.
 
-```
+```ini
 @avocado-bank:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
 ```
 
-O token precisa do escopo `read:packages` (PAT clássico ou fine-grained com
-acesso ao repositório). Em CI, use um secret. **Nenhuma credencial é
-versionada neste repositório.**
+Em GitHub Actions, conceda leitura do pacote ao repositório consumidor em **Manage Actions access** e use `permissions` com `contents: read` e `packages: read`. O setup do Node seleciona o registro e o escopo. O passo de instalação recebe `GITHUB_TOKEN` via `NODE_AUTH_TOKEN`. Reserve a escrita para o job de publicação. Revise o código de PRs externos antes de permitir que um runner leia o pacote.
+
+Fora de Actions, use uma identidade com permissão de leitura e um método de autenticação compatível com o [registro npm do GitHub](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry). Quando for necessário um token pessoal, o GitHub documenta o tipo clássico com `read:packages`. Forneça-o apenas pelo mecanismo seguro de autenticação do usuário. Não registre valores em Git, argumentos de comandos, arquivos distribuídos ou logs.
+
+A [instalação em ambiente limpo](https://github.com/Avocado-Bank/finance-platform-contracts/actions/runs/51879719768) validou o pacote publicado da [tag v1.0.2](https://github.com/Avocado-Bank/finance-platform-contracts/tree/v1.0.2).
 
 ## 8. Import / uso
 
